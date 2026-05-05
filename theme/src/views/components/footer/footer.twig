@@ -1,0 +1,30 @@
+{# Footer — uses Salla footer components for menus, payments, social. #}
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            {% include 'components/header/logo.twig' %}
+            <p>{{ trans('footer.brand_blurb', 'تجول معك أينما رحت — eSIM فوري لأكثر من 200 وجهة.') }}</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>{{ trans('footer.shop', 'المتجر') }}</h4>
+            <salla-pages-list type="categories"></salla-pages-list>
+        </div>
+
+        <div class="footer-col">
+            <h4>{{ trans('footer.help', 'المساعدة') }}</h4>
+            <salla-pages-list type="static"></salla-pages-list>
+        </div>
+
+        <div class="footer-col">
+            <h4>{{ trans('footer.connect', 'تواصل') }}</h4>
+            <salla-social-icons></salla-social-icons>
+            <salla-contacts></salla-contacts>
+        </div>
+    </div>
+
+    <div class="footer-base container">
+        <small>© {{ "now" | date('Y') }} {{ store.name }}</small>
+        <salla-payment-methods></salla-payment-methods>
+    </div>
+</footer>

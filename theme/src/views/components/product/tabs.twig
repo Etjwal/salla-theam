@@ -1,0 +1,38 @@
+{# Product tabs — description / specs / activation / FAQ. #}
+<section class="product-tabs" data-tabs>
+    <nav class="product-tabs__nav" role="tablist">
+        <button role="tab" data-tab="description" aria-selected="true">
+            {{ trans('product.tabs.description', 'الوصف') }}
+        </button>
+        <button role="tab" data-tab="specs">
+            {{ trans('product.tabs.specs', 'المواصفات') }}
+        </button>
+        <button role="tab" data-tab="activation">
+            {{ trans('product.tabs.activation', 'التفعيل') }}
+        </button>
+        <button role="tab" data-tab="faq">
+            {{ trans('product.tabs.faq', 'الأسئلة') }}
+        </button>
+    </nav>
+
+    <div class="product-tabs__panels">
+        <section role="tabpanel" data-panel="description">
+            {{ product.description | raw }}
+        </section>
+        <section role="tabpanel" data-panel="specs" hidden>
+            {% if product.custom_fields.specs %}
+                <ul>
+                {% for spec in product.custom_fields.specs %}
+                    <li><strong>{{ spec.label }}:</strong> {{ spec.value }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+        <section role="tabpanel" data-panel="activation" hidden>
+            {{ product.custom_fields.activation_steps | raw | default(trans('product.activation.default', 'امسح كود QR من إعدادات الجهاز.')) }}
+        </section>
+        <section role="tabpanel" data-panel="faq" hidden>
+            {% include 'components/product/faq.twig' ignore missing %}
+        </section>
+    </div>
+</section>

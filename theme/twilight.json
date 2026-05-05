@@ -1,0 +1,74 @@
+{
+  "name": "Tajawwal",
+  "version": "0.1.0",
+  "description": "Tajawwal eSIM — a travel-roaming Salla Twilight theme for young Saudi travelers (18–30). Bold ink outlines, OKLCH palette, Rubik + Tajawal + Space Grotesk type system.",
+  "author": {
+    "name": "Tajawwal",
+    "email": "dev@tajawwal.example",
+    "url": "https://tajawwal.example"
+  },
+  "support": {
+    "email": "support@tajawwal.example",
+    "url": "https://tajawwal.example/support"
+  },
+  "fonts": {
+    "Rubik": {
+      "weights": ["400", "500", "700", "800", "900"],
+      "source": "google"
+    },
+    "Tajawal": {
+      "weights": ["300", "400", "500", "700", "900"],
+      "source": "google"
+    },
+    "Space Grotesk": {
+      "weights": ["400", "500", "600", "700"],
+      "source": "google"
+    },
+    "JetBrains Mono": {
+      "weights": ["400", "500", "700"],
+      "source": "google"
+    }
+  },
+  "settings": {
+    "colors": [
+      { "id": "ink", "label": "Ink (primary text / outlines)", "default": "oklch(0.18 0.04 30)" },
+      { "id": "cream", "label": "Cream (page background)", "default": "oklch(0.97 0.02 80)" },
+      { "id": "gold", "label": "Gold accent", "default": "oklch(0.83 0.15 85)" },
+      { "id": "coral", "label": "Coral (primary CTA)", "default": "oklch(0.62 0.21 28)" },
+      { "id": "peach", "label": "Peach", "default": "oklch(0.92 0.07 65)" },
+      { "id": "magenta", "label": "Magenta", "default": "oklch(0.55 0.24 350)" },
+      { "id": "jade", "label": "Jade (Africa region)", "default": "oklch(0.62 0.12 170)" },
+      { "id": "rose", "label": "Rose (Turkey)", "default": "oklch(0.78 0.13 30)" },
+      { "id": "sky", "label": "Sky (Americas)", "default": "oklch(0.78 0.10 230)" },
+      { "id": "border", "label": "Border", "default": "oklch(0.92 0.01 80)" }
+    ],
+    "typography": {
+      "display": { "label": "Display", "default": "Rubik" },
+      "body": { "label": "Body", "default": "Tajawal" },
+      "label": { "label": "Latin labels", "default": "Space Grotesk" },
+      "mono": { "label": "Monospace", "default": "JetBrains Mono" }
+    }
+  },
+  "features": {
+    "rtl": true,
+    "ltr_mirror": true,
+    "wishlist": true,
+    "loyalty": true,
+    "comments": true,
+    "search": true
+  },
+  "sections": {
+    "home": [
+      { "id": "enhanced-slider", "label": "Hero slider", "max": 1 },
+      { "id": "main-links", "label": "Region tiles", "max": 1 },
+      { "id": "featured-products-style-1", "label": "Featured destinations", "max": 1 },
+      { "id": "store-features", "label": "Trust pillars", "max": 1 },
+      { "id": "square-photos", "label": "Inspiration grid", "max": 1 },
+      { "id": "fixed-banner", "label": "Discount banner", "max": 1 },
+      { "id": "featured-products-style-2", "label": "Multi-country bundles", "max": 1 },
+      { "id": "testimonials", "label": "Testimonials", "max": 1 },
+      { "id": "brands", "label": "Telecom partners", "max": 1 }
+    ]
+  },
+  "custom_components": []
+}

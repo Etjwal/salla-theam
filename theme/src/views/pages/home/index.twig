@@ -1,0 +1,16 @@
+{# Home page — extends master and renders the 9 design sections. #}
+{% extends 'layouts/master.twig' %}
+
+{% block title %}{{ store.name }} — eSIM للسفر{% endblock %}
+
+{% block content %}
+    {% include 'components/home/enhanced-slider.twig' %}
+    {% include 'components/home/main-links.twig' %}
+    {% include 'components/home/featured-products-style-1.twig' %}
+    {% include 'components/home/store-features.twig' %}
+    {% include 'components/home/square-photos.twig' %}
+    {% include 'components/home/fixed-banner.twig' %}
+    {% include 'components/home/featured-products-style-2.twig' %}
+    {% include 'components/home/testimonials.twig' %}
+    {% include 'components/home/brands.twig' %}
+{% endblock %}

@@ -1,0 +1,68 @@
+{# Tajawwal master layout. Drives every page on the storefront. #}
+<!DOCTYPE html>
+<html lang="{{ store.language.code }}" dir="{{ store.language.direction }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ page.title ?? store.name }}{% endblock %}</title>
+
+    {# SEO #}
+    <meta name="description" content="{{ page.description ?? store.description }}">
+    {% if page.keywords %}<meta name="keywords" content="{{ page.keywords }}">{% endif %}
+    <link rel="canonical" href="{{ url.current }}">
+
+    {# Favicon — Salla provides store.favicon #}
+    {% if store.favicon %}<link rel="icon" href="{{ store.favicon }}">{% endif %}
+
+    {# Brand fonts — Rubik (display), Tajawal (body), Space Grotesk (Latin labels), JetBrains Mono (codes) #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Tajawal:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    {# Compiled theme styles #}
+    <link rel="stylesheet" href="{{ 'styles/app.css' | asset }}">
+
+    {# Tajawwal design tokens — exposed as CSS vars so any component can consume them. #}
+    <style>
+        :root {
+            --ink: oklch(0.18 0.04 30);
+            --cream: oklch(0.97 0.02 80);
+            --gold: oklch(0.83 0.15 85);
+            --coral: oklch(0.62 0.21 28);
+            --peach: oklch(0.92 0.07 65);
+            --magenta: oklch(0.55 0.24 350);
+            --jade: oklch(0.62 0.12 170);
+            --rose: oklch(0.78 0.13 30);
+            --sky: oklch(0.78 0.10 230);
+            --border: oklch(0.92 0.01 80);
+
+            --font-display: 'Rubik', sans-serif;
+            --font-body: 'Tajawal', sans-serif;
+            --font-label: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+    </style>
+
+    {# Salla head hook — required so apps + Salla core can inject scripts/meta. #}
+    {{ salla.hook('head') }}
+
+    {% block head %}{% endblock %}
+</head>
+<body class="tajawwal">
+    {{ salla.hook('body_start') }}
+
+    {% include 'components/header/promo-bar.twig' ignore missing %}
+    {% include 'components/header/header.twig' ignore missing %}
+
+    <main id="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'components/footer/footer.twig' ignore missing %}
+
+    {# Twilight JS SDK + theme scripts #}
+    <script src="{{ 'scripts/app.js' | asset }}" defer></script>
+
+    {{ salla.hook('body_end') }}
+</body>
+</html>

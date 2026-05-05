@@ -1,0 +1,21 @@
+{# 08 · Featured Products – Style 2 — 3 multi-country bundles. #}
+<section class="section section-featured-2" data-section="featured-products-style-2">
+    <div class="container">
+        <header class="section-head">
+            <span class="eyebrow">BUNDLES · باقات</span>
+            <h2 class="display-lg">{{ trans('home.featured2.title', 'باقات إقليمية') }}</h2>
+        </header>
+
+        <div class="product-grid product-grid--3">
+            {% for product in products.featured2|default([]) %}
+                {% include 'components/product/product-card.twig' with { product: product, variant: 'bundle' } %}
+            {% else %}
+                {% for i in 1..3 %}
+                    <article class="product-card product-card--bundle product-card--placeholder">
+                        <h3>باقة {{ i }}</h3>
+                    </article>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</section>

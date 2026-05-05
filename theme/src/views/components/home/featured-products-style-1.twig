@@ -1,0 +1,25 @@
+{# 04 · Featured Products – Style 1 — 4 destination cards.
+   Data source: Salla featured_products component. #}
+<section class="section section-featured-1" data-section="featured-products-style-1">
+    <div class="container">
+        <header class="section-head">
+            <span class="eyebrow">FEATURED · مختارات</span>
+            <h2 class="display-lg">{{ trans('home.featured1.title', 'وجهات تستاهل') }}</h2>
+            <a class="section-link" href="{{ url.products }}">{{ trans('common.view_all', 'كل الوجهات') }} ←</a>
+        </header>
+
+        <div class="product-grid product-grid--4">
+            {% for product in products.featured1|default([]) %}
+                {% include 'components/product/product-card.twig' with { product: product, variant: 'destination' } %}
+            {% else %}
+                {# TODO: bind to a Salla "featured" product list. #}
+                {% for i in 1..4 %}
+                    <article class="product-card product-card--placeholder">
+                        <div class="ph-illustration"></div>
+                        <h3>وجهة {{ i }}</h3>
+                    </article>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</section>

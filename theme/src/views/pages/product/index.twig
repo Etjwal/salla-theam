@@ -1,0 +1,87 @@
+{# Product page (single eSIM destination). Built around Salla's product object.
+   Reference design: /design/product-turkey.html #}
+{% extends 'layouts/master.twig' %}
+
+{% block title %}{{ product.name }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+<article class="section section-product">
+    <div class="container product-grid">
+        {# MEDIA column — hero illustration. Per-country scene picked via product custom field `scene`. #}
+        <div class="product-media">
+            {% set scene = product.custom_fields.scene | default('default') %}
+            <div class="hero-illustration hero-illustration--{{ scene }}">
+                {% include 'components/product/scenes/' ~ scene ~ '.twig' ignore missing %}
+            </div>
+        </div>
+
+        {# INFO column #}
+        <div class="product-info">
+            <span class="eyebrow">{{ product.custom_fields.country_code | default('ESIM') }}</span>
+            <h1 class="display-xl">{{ product.name }}</h1>
+
+            {% if product.rating %}
+                <salla-rating value="{{ product.rating.value }}" reviews="{{ product.rating.count }}"></salla-rating>
+            {% endif %}
+
+            <p class="lead">{{ product.short_description }}</p>
+
+            {# Days / plan selector — built from product options. #}
+            {% if product.options %}
+                <salla-product-options product-id="{{ product.id }}"></salla-product-options>
+            {% endif %}
+
+            {# Price block #}
+            <div class="price-block">
+                <span class="price-current">{{ product.price | money }}</span>
+                {% if product.regular_price and product.regular_price > product.price %}
+                    <span class="price-original">{{ product.regular_price | money }}</span>
+                    <span class="price-badge">
+                        {{ ((1 - product.price / product.regular_price) * 100) | round }}%
+                    </span>
+                {% endif %}
+            </div>
+
+            {# Quantity + dual CTA #}
+            <div class="cta-block">
+                <salla-quantity-input product-id="{{ product.id }}"></salla-quantity-input>
+                <salla-add-product-button product-id="{{ product.id }}" class="btn btn-primary">
+                    {{ trans('product.add_to_cart', 'أضف للسلة') }}
+                </salla-add-product-button>
+                <salla-button buy-now product-id="{{ product.id }}" class="btn btn-ghost">
+                    {{ trans('product.buy_now', 'اشتر الآن') }}
+                </salla-button>
+            </div>
+
+            {# Trust strip #}
+            <ul class="trust-strip">
+                <li>⚡ {{ trans('product.trust.activation', 'تفعيل فوري') }}</li>
+                <li>🌍 {{ trans('product.trust.coverage', '+200 دولة') }}</li>
+                <li>💬 {{ trans('product.trust.support', 'دعم 24/7') }}</li>
+            </ul>
+        </div>
+    </div>
+
+    {# Tabs — description / specs / activation / FAQ #}
+    {% include 'components/product/tabs.twig' %}
+
+    {# Coverage panel — cities + carriers #}
+    {% include 'components/product/coverage.twig' %}
+
+    {# Similar products row #}
+    {% if related_products is defined %}
+        <section class="section section-related">
+            <div class="container">
+                <header class="section-head">
+                    <h2 class="display-lg">{{ trans('product.related', 'وجهات مشابهة') }}</h2>
+                </header>
+                <div class="product-grid product-grid--4">
+                    {% for related in related_products %}
+                        {% include 'components/product/product-card.twig' with { product: related } %}
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+</article>
+{% endblock %}

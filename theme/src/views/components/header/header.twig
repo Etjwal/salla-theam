@@ -1,0 +1,24 @@
+{# Main header — uses Salla web components for cart/menu/search so they get auto-wired. #}
+<header class="header-main">
+    <div class="container header-grid">
+        <a class="logo" href="{{ url.home }}" aria-label="{{ store.name }}">
+            {% include 'components/header/logo.twig' %}
+        </a>
+
+        <nav class="nav-primary" aria-label="{{ trans('common.primary_nav', 'القائمة الرئيسية') }}">
+            <ul>
+                <li><a href="{{ url.home }}">{{ trans('nav.home', 'الرئيسية') }}</a></li>
+                <li><a href="{{ url.categories }}">{{ trans('nav.destinations', 'الوجهات') }}</a></li>
+                <li><a href="{{ url.products }}">{{ trans('nav.bundles', 'الباقات') }}</a></li>
+                <li><a href="{{ url.blog }}">{{ trans('nav.guides', 'دليل السفر') }}</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <salla-search class="header-search"></salla-search>
+            <salla-language-switcher></salla-language-switcher>
+            <salla-user-menu></salla-user-menu>
+            <salla-cart-summary></salla-cart-summary>
+        </div>
+    </div>
+</header>

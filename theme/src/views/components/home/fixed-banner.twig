@@ -1,0 +1,21 @@
+{# 07 · Fixed Banner — discount coupon (bind to a Salla coupon, not hardcoded). #}
+<section class="section section-coupon" data-section="fixed-banner">
+    <div class="container">
+        <div class="coupon-card">
+            <div class="coupon-copy">
+                <span class="eyebrow">{{ trans('home.coupon.eyebrow', 'عرض لفترة محدودة') }}</span>
+                <h2 class="display-lg">{{ trans('home.coupon.title', 'خصم 25٪ على أول طلب') }}</h2>
+                <p>{{ trans('home.coupon.desc', 'استخدم الكود عند الدفع — صالح على كل الباقات.') }}</p>
+            </div>
+            <div class="coupon-code">
+                {# TODO: replace literal with a Salla coupon-bound value once configured. #}
+                <code data-coupon-code="{{ coupon.code | default('TAJAWWAL25') }}">
+                    {{ coupon.code | default('TAJAWWAL25') }}
+                </code>
+                <button class="btn btn-ghost" type="button" data-copy-coupon>
+                    {{ trans('common.copy', 'نسخ') }}
+                </button>
+            </div>
+        </div>
+    </div>
+</section>

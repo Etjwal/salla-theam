@@ -1,0 +1,28 @@
+{# 03 · Main Links — 6 region tiles. Data source: Salla main_links component. #}
+<section class="section section-regions" data-section="main-links">
+    <div class="container">
+        <header class="section-head">
+            <span class="eyebrow">REGIONS · المناطق</span>
+            <h2 class="display-lg">{{ trans('home.regions.title', 'اختر منطقتك') }}</h2>
+        </header>
+
+        <ul class="region-grid">
+            {% for link in main_links|default([]) %}
+                <li class="region-tile" style="--accent: var(--{{ link.accent | default('coral') }});">
+                    <a href="{{ link.url }}">
+                        {% if link.icon %}<span class="region-icon">{{ link.icon | raw }}</span>{% endif %}
+                        <h3>{{ link.title }}</h3>
+                        {% if link.subtitle %}<p>{{ link.subtitle }}</p>{% endif %}
+                    </a>
+                </li>
+            {% else %}
+                {# TODO: replace with main_links collection from Salla. #}
+                {% for region in ['asia', 'europe', 'middle-east', 'africa', 'americas', 'oceania'] %}
+                    <li class="region-tile region-tile--placeholder">
+                        <a href="#"><h3>{{ region }}</h3></a>
+                    </li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    </div>
+</section>

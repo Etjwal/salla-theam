@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>تجول · Salla Theme — Home Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Tajawal:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: oklch(0.18 0.04 30);
+    --cream: oklch(0.97 0.02 80);
+    --gold: oklch(0.83 0.15 85);
+    --coral: oklch(0.62 0.21 28);
+    --peach: oklch(0.92 0.07 65);
+    --magenta: oklch(0.55 0.24 350);
+    --jade: oklch(0.62 0.12 170);
+    --rose: oklch(0.78 0.13 30);
+    --sky: oklch(0.78 0.10 230);
+    --border: oklch(0.92 0.01 80);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* twig-like comments for handoff vibe */
+  .twig-tag {
+    position: absolute;
+    top: -10px;
+    inset-inline-end: 16px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .section { position: relative; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+
+  /* All headlines use Rubik 900; body uses Tajawal; labels use Space Grotesk */
+
+  /* HEADER */
+  .header-promo {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 8px 0;
+    font-family: Tajawal;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .header-promo .pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-inline-end: 8px;
+    animation: pulse 1.4s ease-in-out infinite;
+    vertical-align: middle;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
+
+  .header-main {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .logo-block { display: flex; align-items: center; gap: 10px; }
+  /* the bubble+pin mark, drawn inline as SVG */
+  .logo-mark { width: 44px; height: 48px; flex-shrink: 0; }
+  .logo-text {
+    font-family: 'Rubik', 'Tajawal', sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    position: relative;
+  }
+  .logo-text::after {
+    content: '';
+    position: absolute;
+    left: 4%; right: 8%;
+    bottom: -4px;
+    height: 3px;
+    background: var(--coral);
+    border-radius: 2px;
+  }
+  .logo-text small {
+    display: block;
+    font-family: 'Space Grotesk';
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.36em;
+    color: var(--coral);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .nav { display: flex; gap: 22px; }
+  .nav a {
+    font-family: Tajawal;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink);
+    padding: 6px 0;
+    position: relative;
+  }
+  .nav a.active { font-weight: 700; }
+  .nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -16px;
+    left: 0; right: 0;
+    height: 3px;
+    background: var(--coral);
+    border-radius: 2px;
+  }
+
+  .header-search {
+    flex: 1;
+    max-width: 380px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: oklch(0.5 0.02 30);
+  }
+
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .h-icon {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 16px;
+    position: relative;
+  }
+  .h-icon .badge {
+    position: absolute;
+    top: -2px; inset-inline-end: -2px;
+    background: var(--coral);
+    color: white;
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 10px;
+    width: 18px; height: 18px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+
+  /* ENHANCED SLIDER (HERO) */
+  .hero {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 50%, var(--peach) 100%);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 56px 0 72px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,0,0,0.08);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hero-headline {
+    font-family: 'Rubik', 'Tajawal', sans-serif;
+    font-weight: 900;
+    font-size: clamp(44px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 18px 0 16px;
+  }
+  .hero-headline em {
+    font-style: normal;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 0 12px;
+    display: inline-block;
+    transform: rotate(-2deg);
+    border-radius: 6px;
+  }
+  .hero-sub {
+    font-family: Tajawal;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .hero-cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 16px 28px;
+    border-radius: 99px;
+    font-family: Tajawal;
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 4px 4px 0 var(--coral);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--coral); }
+  .btn-ghost {
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    padding: 16px 24px;
+    border-radius: 99px;
+    font-family: Tajawal;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  /* hero stat strip */
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1.5px dashed var(--ink);
+  }
+  .hero-stat .num {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-family: Tajawal;
+    font-size: 13px;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+
+  /* hero illustration card */
+  .hero-card {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--ink);
+    border-radius: 32px;
+    padding: 24px;
+    overflow: hidden;
+    transform: rotate(2deg);
+    box-shadow: 8px 8px 0 var(--coral);
+  }
+  .hero-card-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--coral);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* hero slider dots */
+  .slider-dots {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+  }
+  .slider-dots .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+    border: 1.5px solid var(--ink);
+  }
+  .slider-dots .dot.active { background: var(--ink); width: 32px; border-radius: 99px; }
+
+  /* MAIN LINKS */
+  .main-links {
+    background: var(--cream);
+    padding: 56px 0;
+  }
+  .main-links-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .ml-tile {
+    aspect-ratio: 1;
+    border-radius: 24px;
+    border: 2.5px solid var(--ink);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s;
+  }
+  .ml-tile:hover { transform: translateY(-4px); }
+  .ml-tile .icon {
+    font-size: 36px;
+    line-height: 1;
+  }
+  .ml-tile .label {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .ml-tile .count {
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  /* SECTION HEADER */
+  .sec-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 24px;
+  }
+  .sec-head h2 {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .sec-head .sub {
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .sec-head .more {
+    font-family: Tajawal;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 2px;
+  }
+
+  /* FEATURED PRODUCTS — destination cards */
+  .feat1 { background: white; padding: 80px 0; border-top: 1px solid var(--border); }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .pcard {
+    border-radius: 22px;
+    overflow: hidden;
+    background: white;
+    border: 1.5px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .pcard:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+  .pcard-img {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .pcard-tag {
+    position: absolute;
+    top: 12px; inset-inline-start: 12px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    padding: 4px 10px;
+    border-radius: 99px;
+    z-index: 2;
+  }
+  .pcard-fav {
+    position: absolute;
+    top: 12px; inset-inline-end: 12px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: white;
+    border: none;
+    display: grid; place-items: center;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .pcard-body {
+    padding: 16px 18px 18px;
+  }
+  .pcard-title {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .pcard-meta {
+    font-family: Tajawal;
+    font-size: 13px;
+    color: oklch(0.5 0.02 30);
+    margin-bottom: 12px;
+  }
+  .pcard-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pcard-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .pcard-price .num {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 22px;
+  }
+  .pcard-price .currency { font-family: Tajawal; font-weight: 700; font-size: 13px; }
+  .pcard-price .strike { font-family: Tajawal; font-size: 12px; color: oklch(0.6 0.02 30); text-decoration: line-through; }
+  .pcard-add {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    display: grid; place-items: center;
+  }
+
+  /* SQUARE PHOTOS */
+  .sqphotos { background: var(--peach); padding: 80px 0; }
+  .sqphotos-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    height: 540px;
+  }
+  .sqp { border-radius: 24px; overflow: hidden; position: relative; border: 2px solid var(--ink); }
+  .sqp-1 { grid-row: 1 / 3; }
+  .sqp-label {
+    position: absolute;
+    bottom: 16px;
+    inset-inline-start: 16px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 16px;
+  }
+
+  /* STORE FEATURES */
+  .feats { background: var(--ink); color: var(--cream); padding: 64px 0; }
+  .feats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .feat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .feat-icon {
+    width: 56px; height: 56px;
+    background: oklch(0.25 0.04 30);
+    border: 1.5px solid oklch(0.4 0.04 30);
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .feat-icon svg { width: 26px; height: 26px; }
+  .feat-title {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .feat-sub {
+    font-family: Tajawal;
+    font-size: 12px;
+    color: oklch(0.7 0.02 80);
+  }
+
+  /* FIXED BANNER */
+  .banner { background: var(--cream); padding: 56px 0; }
+  .banner-card {
+    background: var(--gold);
+    border: 2.5px solid var(--ink);
+    border-radius: 28px;
+    padding: 44px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .banner-card h3 {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .banner-card p { font-family: Tajawal; font-size: 16px; margin: 0; }
+  .banner-code {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'JetBrains Mono';
+    font-weight: 700;
+    font-size: 28px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    letter-spacing: 0.1em;
+    border: 3px dashed var(--gold);
+    outline: 3px solid var(--ink);
+  }
+
+  /* FEATURED 2 — bundles */
+  .feat2 { background: var(--cream); padding: 80px 0; }
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .bundle {
+    border-radius: 24px;
+    border: 2.5px solid var(--ink);
+    padding: 28px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bundle-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+  }
+  .bundle h3 {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1;
+    margin: 0 0 8px;
+  }
+  .bundle .countries {
+    font-family: Tajawal;
+    font-size: 14px;
+    color: oklch(0.4 0.02 30);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .bundle-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+  }
+  .bundle-price .num {
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 36px;
+    line-height: 1;
+  }
+  .bundle-price .from {
+    font-family: 'Space Grotesk';
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--coral);
+    text-transform: uppercase;
+  }
+
+  /* TESTIMONIALS */
+  .testi { background: var(--rose); padding: 80px 0; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .quote {
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-1deg);
+  }
+  .quote:nth-child(2) { transform: rotate(1deg); background: white; }
+  .quote:nth-child(3) { transform: rotate(-0.5deg); background: var(--peach); }
+  .quote .stars { color: var(--coral); font-size: 16px; letter-spacing: 2px; margin-bottom: 12px; }
+  .quote .text {
+    font-family: Tajawal;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .quote-by {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 1.5px solid var(--ink);
+    display: grid; place-items: center;
+    font-family: 'Rubik';
+    font-weight: 900;
+    font-size: 16px;
+  }
+  .quote-by .name { font-family: Tajawal; font-weight: 700; font-size: 14px; }
+  .quote-by .where { font-family: 'Space Grotesk'; font-size: 11px; letter-spacing: 0.12em; color: oklch(0.45 0.02 30); }
+
+  /* BRANDS */
+  .brands { background: white; padding: 56px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .brands-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+  .brand-logo {
+    height: 40px;
+    border-radius: 8px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    display: grid; place-items: center;
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 13px;
+    color: oklch(0.4 0.02 30);
+    letter-spacing: 0.06em;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 64px 0 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer h4 {
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+    margin: 0 0 16px;
+    text-transform: uppercase;
+  }
+  .footer ul { list-style: none; padding: 0; margin: 0; }
+  .footer li { margin-bottom: 10px; font-family: Tajawal; font-size: 14px; opacity: 0.85; }
+  .footer-bottom {
+    border-top: 1px solid oklch(0.3 0.04 30);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Space Grotesk';
+    font-size: 12px;
+    color: oklch(0.7 0.02 80);
+    letter-spacing: 0.06em;
+  }
+
+  /* DESTINATION CARD ILLUSTRATION HELPERS */
+  .country-bg {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<div class="section" data-screen-label="01 Header">
+  <span class="twig-tag">{% include 'components/header' %}</span>
+  <div class="header-promo">
+    <span class="pulse"></span>
+    شحن مجاني · تفعيل خلال ٦٠ ثانية · يعمل في أكثر من ٢٠٠ دولة
+  </div>
+  <div class="header-main">
+    <div class="container header-row">
+      <div class="logo-block">
+        <svg class="logo-mark" viewBox="0 0 100 110">
+          <ellipse cx="52" cy="103" rx="26" ry="3" fill="var(--ink)" opacity="0.15" />
+          <path d="M 50 6 C 75 6 90 22 90 42 C 90 62 75 76 55 76 L 52 76 L 38 96 L 36 76 C 22 72 10 60 10 42 C 10 22 25 6 50 6 Z"
+                fill="oklch(0.72 0.18 35)" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" />
+          <ellipse cx="34" cy="22" rx="14" ry="6" fill="var(--cream)" opacity="0.55" />
+          <circle cx="50" cy="38" r="14" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" />
+          <circle cx="50" cy="38" r="5" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" />
+          <path d="M 76 18 L 78 24 L 84 26 L 78 28 L 76 34 L 74 28 L 68 26 L 74 24 Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" />
+        </svg>
+        <div class="logo-text">تجول<small>TAJAWWAL · ESIM</small></div>
+      </div>
+      <nav class="nav">
+        <a href="#" class="active">الرئيسية</a>
+        <a href="#">الوجهات</a>
+        <a href="#">الباقات</a>
+        <a href="#">كيف تعمل</a>
+        <a href="#">المدونة</a>
+        <a href="#">الدعم</a>
+      </nav>
+      <div class="header-search">
+        <span>🔍</span>
+        <span>ابحث عن وجهة...</span>
+      </div>
+      <div class="header-actions">
+        <div class="h-icon">SA</div>
+        <div class="h-icon">♡</div>
+        <div class="h-icon">👤</div>
+        <div class="h-icon">🛒<span class="badge">٢</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ENHANCED SLIDER ============ -->
+<section class="section hero" data-screen-label="02 Enhanced Slider">
+  <span class="twig-tag">{% component "enhanced-slider" %}</span>
+
+  <!-- decorative tape -->
+  <div style="position: absolute; top: 24px; inset-inline-start: -40px; transform: rotate(-8deg); background: var(--ink); color: var(--gold); font-family: 'Space Grotesk'; font-weight: 700; padding: 6px 60px; font-size: 12px; letter-spacing: 0.24em;">
+    NEW · NEW · NEW · NEW · NEW
+  </div>
+
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">★ Top destination · هذا الأسبوع</span>
+      <h1 class="hero-headline">
+        البيانات اللي<br/>
+        تسبقك في <em>السفر</em>
+      </h1>
+      <p class="hero-sub">
+        شريحة eSIM رقمية لأكثر من ٢٠٠ دولة. اشتري، امسح QR، ولا تفقد الاتصال للحظة. بدون شريحة فيزيائية، بدون رسوم تجوال.
+      </p>
+      <div class="hero-cta-row">
+        <button class="btn-primary">تسوّق الباقات ←</button>
+        <button class="btn-ghost">▷ كيف تعمل</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">+٢٠٠</div>
+          <div class="label">دولة مدعومة</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">٦٠ث</div>
+          <div class="label">تفعيل QR</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">٤٫٩★</div>
+          <div class="label">١٢ ألف تقييم</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- hero card: stack of country cards -->
+    <div style="position: relative; aspect-ratio: 0.95;">
+      <!-- back card (Japan) -->
+      <div style="position: absolute; top: 8%; inset-inline-end: -4%; width: 70%; aspect-ratio: 0.7; background: oklch(0.78 0.10 230); border: 2.5px solid var(--ink); border-radius: 24px; transform: rotate(-8deg); box-shadow: 4px 4px 0 var(--ink); padding: 18px;">
+        <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 11px; letter-spacing: 0.18em;">JP · JAPAN</div>
+        <div style="font-family: 'Reem Kufi Fun'; font-weight: 700; font-size: 30px; margin-top: 8px;">اليابان</div>
+        <div style="position: absolute; bottom: 18px; inset-inline-end: 18px; font-size: 60px;">⛩</div>
+      </div>
+      <!-- front card (Turkey, foregrounded) -->
+      <div style="position: absolute; top: 4%; inset-inline-start: 6%; width: 78%; aspect-ratio: 0.78; background: var(--rose); border: 3px solid var(--ink); border-radius: 28px; transform: rotate(4deg); box-shadow: 6px 6px 0 var(--coral); overflow: hidden;">
+        <!-- mini turkey illustration -->
+        <svg viewBox="0 0 300 300" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+          <circle cx="240" cy="70" r="28" fill="oklch(0.92 0.07 65)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 234 60 a 10 10 0 1 0 0 20 a 8 8 0 1 1 0 -20 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2"/>
+          <!-- balloon -->
+          <path d="M 150 60 C 178 60 190 80 190 100 C 190 120 178 134 162 134 L 138 134 C 122 134 110 120 110 100 C 110 80 122 60 150 60 Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 150 60 L 150 134" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="130" y1="132" x2="138" y2="150" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="170" y1="132" x2="162" y2="150" stroke="var(--ink)" stroke-width="1.5"/>
+          <rect x="138" y="150" width="24" height="14" rx="2" fill="oklch(0.45 0.08 50)" stroke="var(--ink)" stroke-width="2"/>
+          <!-- ground -->
+          <path d="M 0 230 Q 75 220 150 228 T 300 224 L 300 300 L 0 300 Z" fill="oklch(0.78 0.13 30)" stroke="var(--ink)" stroke-width="2.5"/>
+          <!-- chimneys -->
+          <path d="M 50 230 L 50 195 C 50 180 64 175 64 162 C 64 154 70 150 70 162 C 70 175 84 180 84 195 L 84 230 Z" fill="oklch(0.85 0.06 60)" stroke="var(--ink)" stroke-width="2"/>
+          <ellipse cx="67" cy="156" rx="11" ry="4" fill="oklch(0.45 0.08 50)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M 230 230 L 230 200 C 230 188 244 184 244 172 C 244 165 250 162 250 172 C 250 184 264 188 264 200 L 264 230 Z" fill="oklch(0.85 0.06 60)" stroke="var(--ink)" stroke-width="2"/>
+          <ellipse cx="247" cy="167" rx="10" ry="4" fill="oklch(0.45 0.08 50)" stroke="var(--ink)" stroke-width="2"/>
+        </svg>
+        <!-- card label -->
+        <div style="position: absolute; top: 16px; inset-inline-start: 16px; background: var(--ink); color: var(--cream); padding: 4px 12px; border-radius: 99px; font-family: 'Space Grotesk'; font-weight: 700; font-size: 11px; letter-spacing: 0.18em;">TR · TÜRKİYE</div>
+        <div style="position: absolute; bottom: 16px; inset-inline-start: 16px; right: 16px; display: flex; justify-content: space-between; align-items: end;">
+          <div>
+            <div style="font-family: 'Reem Kufi Fun'; font-weight: 700; font-size: 36px; line-height: 1; color: var(--ink);">تركيا</div>
+            <div style="font-family: Tajawal; font-size: 12px; color: var(--ink); margin-top: 4px;">٢٠GB · ٣٠ يوم</div>
+          </div>
+          <div style="background: var(--ink); color: var(--gold); padding: 8px 14px; border-radius: 12px; font-family: 'Reem Kufi Fun'; font-weight: 700; font-size: 22px;">٨٩ ر.س</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</section>
+
+<!-- ============ MAIN LINKS ============ -->
+<section class="section main-links" data-screen-label="03 Main Links">
+  <span class="twig-tag">{% component "main-links" %}</span>
+  <div class="container">
+    <div class="sec-head" style="margin-bottom: 24px;">
+      <div>
+        <div class="sub">EXPLORE BY REGION</div>
+        <h2>إلى وين رايح؟</h2>
+      </div>
+      <a href="#" class="more">كل الوجهات ←</a>
+    </div>
+    <div class="main-links-grid">
+      <a href="#" class="ml-tile" style="background: var(--peach);">
+        <div class="icon">🏯</div>
+        <div>
+          <div class="label">آسيا</div>
+          <div class="count">48 COUNTRIES</div>
+        </div>
+      </a>
+      <a href="#" class="ml-tile" style="background: var(--gold);">
+        <div class="icon">🗼</div>
+        <div>
+          <div class="label">أوروبا</div>
+          <div class="count">42 COUNTRIES</div>
+        </div>
+      </a>
+      <a href="#" class="ml-tile" style="background: var(--rose); color: var(--cream);">
+        <div class="icon">🕌</div>
+        <div>
+          <div class="label">الشرق الأوسط</div>
+          <div class="count">15 COUNTRIES</div>
+        </div>
+      </a>
+      <a href="#" class="ml-tile" style="background: var(--jade); color: var(--cream);">
+        <div class="icon">🦁</div>
+        <div>
+          <div class="label">إفريقيا</div>
+          <div class="count">38 COUNTRIES</div>
+        </div>
+      </a>
+      <a href="#" class="ml-tile" style="background: var(--sky);">
+        <div class="icon">🗽</div>
+        <div>
+          <div class="label">الأمريكتان</div>
+          <div class="count">35 COUNTRIES</div>
+        </div>
+      </a>
+      <a href="#" class="ml-tile" style="background: var(--ink); color: var(--cream); border-color: var(--ink);">
+        <div class="icon">🏝</div>
+        <div>
+          <div class="label">أوقيانوسيا</div>
+          <div class="count">12 COUNTRIES</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS — STYLE 1 ============ -->
+<section class="section feat1" data-screen-label="04 Featured Products Style 1">
+  <span class="twig-tag">{% component "featured-products-style-1" %}</span>
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sub">★ TRENDING NOW</div>
+        <h2>الأكثر طلباً</h2>
+      </div>
+      <a href="#" class="more">عرض الكل ←</a>
+    </div>
+    <div class="product-grid">
+
+      <!-- Turkey -->
+      <article class="pcard">
+        <div class="pcard-img" style="background: linear-gradient(135deg, var(--rose), var(--gold));">
+          <span class="pcard-tag">★ BESTSELLER</span>
+          <button class="pcard-fav">♡</button>
+          <svg viewBox="0 0 300 300" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+            <circle cx="240" cy="70" r="26" fill="oklch(0.92 0.07 65)" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M 235 60 a 10 10 0 1 0 0 20 a 8 8 0 1 1 0 -20 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M 150 80 C 175 80 186 96 186 114 C 186 130 175 142 162 142 L 138 142 C 125 142 114 130 114 114 C 114 96 125 80 150 80 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5"/>
+            <line x1="132" y1="140" x2="140" y2="156" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="168" y1="140" x2="160" y2="156" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="140" y="156" width="20" height="12" rx="2" fill="oklch(0.45 0.08 50)" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M 0 230 Q 75 220 150 228 T 300 224 L 300 300 L 0 300 Z" fill="oklch(0.78 0.13 30)" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M 60 230 L 60 195 C 60 180 72 176 72 164 C 72 156 78 154 78 164 C 78 176 90 180 90 195 L 90 230 Z" fill="oklch(0.85 0.06 60)" stroke="var(--ink)" stroke-width="2"/>
+            <ellipse cx="75" cy="158" rx="9" ry="3.5" fill="oklch(0.45 0.08 50)" stroke="var(--ink)" stroke-width="1.5"/>
+          </svg>
+          <div style="position: absolute; bottom: 12px; inset-inline-start: 12px; background: var(--ink); color: var(--cream); font-family: 'Space Grotesk'; font-weight: 700; font-size: 10px; letter-spacing: 0.14em; padding: 3px 8px; border-radius: 4px;">TR · TÜRKİYE</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-title">تركيا</div>
+          <div class="pcard-meta">٢٠GB · ٣٠ يوم · 5G</div>
+          <div class="pcard-price-row">
+            <div class="pcard-price">
+              <span class="num">٨٩</span>
+              <span class="currency">ر.س</span>
+              <span class="strike">١٢٠</span>
+            </div>
+            <button class="pcard-add">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Thailand -->
+      <article class="pcard">
+        <div class="pcard-img" style="background: linear-gradient(135deg, var(--peach), var(--jade));">
+          <span class="pcard-tag" style="background: var(--coral);">🔥 HOT</span>
+          <button class="pcard-fav">♡</button>
+          <svg viewBox="0 0 300 300" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+            <circle cx="60" cy="70" r="26" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5"/>
+            <!-- temple roof -->
+            <path d="M 110 180 L 150 130 L 190 180 L 180 180 L 175 168 L 125 168 L 120 180 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M 130 168 L 150 145 L 170 168" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="130" y="180" width="40" height="50" fill="oklch(0.92 0.07 65)" stroke="var(--ink)" stroke-width="2.5"/>
+            <rect x="142" y="195" width="16" height="35" fill="var(--coral)" stroke="var(--ink)" stroke-width="2"/>
+            <!-- palm -->
+            <path d="M 240 230 L 240 170" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 240 170 Q 215 160 205 175 M 240 170 Q 265 160 275 175 M 240 170 Q 220 145 215 130 M 240 170 Q 260 145 265 130" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M 0 230 Q 150 222 300 230 L 300 300 L 0 300 Z" fill="var(--jade)" stroke="var(--ink)" stroke-width="2.5"/>
+          </svg>
+          <div style="position: absolute; bottom: 12px; inset-inline-start: 12px; background: var(--ink); color: var(--cream); font-family: 'Space Grotesk'; font-weight: 700; font-size: 10px; letter-spacing: 0.14em; padding: 3px 8px; border-radius: 4px;">TH · ไทย</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-title">تايلاند</div>
+          <div class="pcard-meta">٢٠GB · ٣٠ يوم · 5G</div>
+          <div class="pcard-price-row">
+            <div class="pcard-price">
+              <span class="num">٧٥</span>
+              <span class="currency">ر.س</span>
+              <span class="strike">٩٩</span>
+            </div>
+            <button class="pcard-add">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Japan -->
+      <article class="pcard">
+        <div class="pcard-img" style="background: linear-gradient(135deg, oklch(0.88 0.06 350), oklch(0.78 0.10 230));">
+          <span class="pcard-tag" style="background: var(--magenta);">NEW</span>
+          <button class="pcard-fav">♡</button>
+          <svg viewBox="0 0 300 300" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+            <!-- fuji -->
+            <path d="M 30 220 L 110 110 L 140 145 L 170 110 L 270 220 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M 90 138 L 110 110 L 140 145 L 170 110 L 195 140 L 180 145 L 170 138 L 150 152 L 130 138 L 110 152 L 100 144 Z" fill="white" stroke="var(--ink)" stroke-width="2"/>
+            <!-- sun -->
+            <circle cx="220" cy="65" r="22" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5"/>
+            <!-- cherry blossoms -->
+            <g transform="translate(60 80)">
+              <circle cx="0" cy="0" r="4" fill="oklch(0.88 0.08 350)" stroke="var(--ink)" stroke-width="1.5"/>
+              <circle cx="-7" cy="-3" r="4" fill="oklch(0.88 0.08 350)" stroke="var(--ink)" stroke-width="1.5"/>
+              <circle cx="6" cy="-5" r="4" fill="oklch(0.88 0.08 350)" stroke="var(--ink)" stroke-width="1.5"/>
+              <circle cx="-3" cy="6" r="4" fill="oklch(0.88 0.08 350)" stroke="var(--ink)" stroke-width="1.5"/>
+              <circle cx="5" cy="5" r="4" fill="oklch(0.88 0.08 350)" stroke="var(--ink)" stroke-width="1.5"/>
+            </g>
+            <g transform="translate(40 130)">
+              <circle cx="0" cy="0" r="3" fill="oklch(0.88 0.08 350)" stroke="var(--ink)" stroke-width="1.5"/>
+              <circle cx="-5" cy="-2" r="3" fill="oklch(0.88 0.08 350)" stroke="var(--ink)" stroke-width="1.5"/>
+              <circle cx="4" cy="-3" r="3" fill="oklch(0.88 0.08 350)" stroke="var(--ink)" stroke-width="1.5"/>
+            </g>
+            <path d="M 0 230 Q 150 224 300 230 L 300 300 L 0 300 Z" fill="oklch(0.55 0.18 350)" stroke="var(--ink)" stroke-width="2.5"/>
+          </svg>
+          <div style="position: absolute; bottom: 12px; inset-inline-start: 12px; background: var(--ink); color: var(--cream); font-family: 'Space Grotesk'; font-weight: 700; font-size: 10px; letter-spacing: 0.14em; padding: 3px 8px; border-radius: 4px;">JP · 日本</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-title">اليابان</div>
+          <div class="pcard-meta">٣٠GB · ٣٠ يوم · 5G</div>
+          <div class="pcard-price-row">
+            <div class="pcard-price">
+              <span class="num">١٢٩</span>
+              <span class="currency">ر.س</span>
+              <span class="strike">١٦٠</span>
+            </div>
+            <button class="pcard-add">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- UAE -->
+      <article class="pcard">
+        <div class="pcard-img" style="background: linear-gradient(135deg, var(--gold), oklch(0.85 0.12 60));">
+          <span class="pcard-tag">★ TOP RATED</span>
+          <button class="pcard-fav">♡</button>
+          <svg viewBox="0 0 300 300" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+            <!-- dunes -->
+            <path d="M 0 180 Q 80 150 150 180 T 300 175 L 300 230 L 0 230 Z" fill="oklch(0.85 0.12 60)" stroke="var(--ink)" stroke-width="2.5"/>
+            <!-- skyline -->
+            <rect x="60" y="100" width="14" height="120" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M 130 220 L 130 80 L 144 50 L 158 80 L 158 220 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="180" y="120" width="20" height="100" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="220" y="140" width="16" height="80" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
+            <!-- windows -->
+            <line x1="63" y1="130" x2="71" y2="130" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="63" y1="150" x2="71" y2="150" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="63" y1="170" x2="71" y2="170" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="183" y1="140" x2="197" y2="140" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="183" y1="160" x2="197" y2="160" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="183" y1="180" x2="197" y2="180" stroke="var(--ink)" stroke-width="1"/>
+            <!-- camel -->
+            <path d="M 0 230 L 300 230" stroke="var(--ink)" stroke-width="2.5"/>
+            <g transform="translate(40 245)">
+              <path d="M 0 0 L 0 -16 Q 4 -22 10 -16 L 10 -10 L 22 -10 L 22 -22 Q 26 -28 32 -22 L 32 0 L 28 0 L 28 -8 L 22 -8 L 22 0 L 18 0 L 18 -8 L 14 -8 L 14 0 L 10 0 L 10 -8 L 4 -8 L 4 0 Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1"/>
+            </g>
+            <!-- palm -->
+            <path d="M 270 230 L 270 190" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M 270 190 Q 255 184 250 192 M 270 190 Q 285 184 290 192 M 270 190 Q 260 175 258 168" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div style="position: absolute; bottom: 12px; inset-inline-start: 12px; background: var(--ink); color: var(--cream); font-family: 'Space Grotesk'; font-weight: 700; font-size: 10px; letter-spacing: 0.14em; padding: 3px 8px; border-radius: 4px;">AE · إ.ع.م</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-title">الإمارات</div>
+          <div class="pcard-meta">١٥GB · ١٤ يوم · 5G</div>
+          <div class="pcard-price-row">
+            <div class="pcard-price">
+              <span class="num">٤٩</span>
+              <span class="currency">ر.س</span>
+              <span class="strike">٦٩</span>
+            </div>
+            <button class="pcard-add">+</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORE FEATURES ============ -->
+<section class="section feats" data-screen-label="05 Store Features">
+  <span class="twig-tag" style="background: var(--gold); color: var(--ink);">{% component "store-features" %}</span>
+  <div class="container">
+    <div class="feats-grid">
+      <div class="feat">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">تفعيل فوري</div>
+          <div class="feat-sub">امسح QR وأنت أونلاين خلال ٦٠ ثانية</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--gold)" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" stroke="var(--gold)" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">٢٠٠+ دولة</div>
+          <div class="feat-sub">تغطية عالمية مع شركاء موثوقين</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="2" stroke="var(--gold)" stroke-width="2"/><circle cx="12" cy="18" r="1.5" fill="var(--gold)"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">بدون شريحة</div>
+          <div class="feat-sub">eSIM رقمية. بدون قص، بدون تركيب</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="var(--gold)" stroke-width="2"/><path d="M12 7v5l3 2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">دعم ٢٤/٧</div>
+          <div class="feat-sub">فريق عربي يرد عليك في أي وقت</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SQUARE PHOTOS ============ -->
+<section class="section sqphotos" data-screen-label="06 Square Photos">
+  <span class="twig-tag">{% component "square-photos" %}</span>
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sub">📍 INSPIRATION</div>
+        <h2>وين رايحين هالأسبوع؟</h2>
+      </div>
+      <a href="#" class="more">كل القصص ←</a>
+    </div>
+    <div class="sqphotos-grid">
+      <div class="sqp sqp-1" style="background: linear-gradient(135deg, oklch(0.78 0.10 230), oklch(0.55 0.18 350));">
+        <svg viewBox="0 0 400 400" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+          <!-- big fuji -->
+          <path d="M 40 320 L 180 130 L 220 175 L 260 130 L 380 320 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M 150 175 L 180 130 L 220 175 L 260 130 L 290 175 L 270 178 L 260 168 L 230 188 L 200 168 L 170 188 L 156 178 Z" fill="white" stroke="var(--ink)" stroke-width="2"/>
+          <!-- moon -->
+          <circle cx="320" cy="80" r="34" fill="var(--gold)" stroke="var(--ink)" stroke-width="3"/>
+          <!-- torii silhouette -->
+          <g transform="translate(80 250)">
+            <rect x="-5" y="-50" width="6" height="60" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5"/>
+            <rect x="40" y="-50" width="6" height="60" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M -14 -50 L 56 -50 L 60 -56 L -18 -56 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="-5" y="-44" width="50" height="4" fill="var(--coral)" stroke="var(--ink)" stroke-width="2"/>
+          </g>
+        </svg>
+        <span class="sqp-label">اليابان · 日本</span>
+      </div>
+      <div class="sqp" style="background: var(--rose);">
+        <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+          <circle cx="160" cy="50" r="20" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 100 50 C 118 50 126 64 126 78 C 126 92 118 100 108 100 L 92 100 C 82 100 74 92 74 78 C 74 64 82 50 100 50 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5"/>
+          <line x1="86" y1="100" x2="92" y2="115" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="114" y1="100" x2="108" y2="115" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="92" y="115" width="16" height="10" fill="oklch(0.45 0.08 50)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M 0 160 Q 100 152 200 160 L 200 200 L 0 200 Z" fill="oklch(0.78 0.13 30)" stroke="var(--ink)" stroke-width="2.5"/>
+        </svg>
+        <span class="sqp-label">تركيا</span>
+      </div>
+      <div class="sqp" style="background: var(--gold);">
+        <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+          <path d="M 0 130 Q 60 110 100 130 T 200 125 L 200 170 L 0 170 Z" fill="oklch(0.85 0.12 60)" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="40" y="80" width="10" height="80" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M 100 160 L 100 50 L 110 30 L 120 50 L 120 160 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="150" y="90" width="14" height="70" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
+        </svg>
+        <span class="sqp-label">دبي</span>
+      </div>
+      <div class="sqp" style="background: var(--peach);">
+        <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+          <circle cx="50" cy="50" r="20" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 70 130 L 100 80 L 130 130 L 122 130 L 118 122 L 82 122 L 78 130 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 88 122 L 100 90 L 112 122" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="86" y="130" width="28" height="30" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M 0 160 Q 100 154 200 160 L 200 200 L 0 200 Z" fill="var(--jade)" stroke="var(--ink)" stroke-width="2.5"/>
+        </svg>
+        <span class="sqp-label">تايلاند</span>
+      </div>
+      <div class="sqp" style="background: oklch(0.65 0.18 30);">
+        <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+          <!-- pyramid -->
+          <path d="M 30 150 L 90 60 L 150 150 Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M 90 60 L 90 150" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M 130 150 L 170 90 L 200 150 Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5"/>
+          <circle cx="160" cy="40" r="14" fill="var(--cream)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 0 150 Q 100 145 200 150 L 200 200 L 0 200 Z" fill="oklch(0.78 0.13 30)" stroke="var(--ink)" stroke-width="2.5"/>
+        </svg>
+        <span class="sqp-label">مصر</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIXED BANNER ============ -->
+<section class="section banner" data-screen-label="07 Fixed Banner">
+  <span class="twig-tag">{% component "fixed-banner" %}</span>
+  <div class="container">
+    <div class="banner-card">
+      <!-- decorative confetti -->
+      <svg viewBox="0 0 100 100" style="position: absolute; top: 12px; left: 50%; width: 40px; opacity: 0.8;">
+        <path d="M 20 20 l 4 8 8 1 -6 6 1 8 -7 -4 -7 4 1 -8 -6 -6 8 -1 z" fill="var(--coral)" stroke="var(--ink)" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: var(--ink); margin-bottom: 6px;">★ FIRST TRIP DISCOUNT</div>
+        <h3>أول رحلة؟ خصم ٢٥٪</h3>
+        <p>استخدم الكود عند الشراء — صالح لأي وجهة، باقة واحدة لكل عميل.</p>
+      </div>
+      <div class="banner-code">TAJAWWAL25</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS — STYLE 2 (BUNDLES) ============ -->
+<section class="section feat2" data-screen-label="08 Featured Products Style 2">
+  <span class="twig-tag">{% component "featured-products-style-2" %}</span>
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sub">★ MULTI-COUNTRY DEALS</div>
+        <h2>باقات إقليمية</h2>
+      </div>
+      <a href="#" class="more">كل الباقات ←</a>
+    </div>
+    <div class="bundle-grid">
+      <div class="bundle" style="background: var(--peach);">
+        <div>
+          <span class="bundle-tag">★ ASIA PACK</span>
+          <h3>جولة آسيا</h3>
+          <div class="countries">٨ دول · تايلاند، اليابان، كوريا، ماليزيا، فيتنام، سنغافورة، إندونيسيا، الفلبين</div>
+        </div>
+        <div class="bundle-bottom">
+          <div class="bundle-price">
+            <div class="from">يبدأ من</div>
+            <div class="num">١٤٩ ر.س</div>
+          </div>
+          <button class="btn-primary" style="padding: 10px 20px; font-size: 13px;">اطلب ←</button>
+        </div>
+      </div>
+
+      <div class="bundle" style="background: var(--rose); color: var(--cream); border-color: var(--ink);">
+        <div>
+          <span class="bundle-tag" style="background: var(--cream); color: var(--ink);">★ EURO PACK</span>
+          <h3>أوروبا الشاملة</h3>
+          <div class="countries" style="color: oklch(0.95 0.02 80 / 0.9);">٣٠ دولة · شنغن + المملكة المتحدة، باقة موحّدة بسعر واحد</div>
+        </div>
+        <div class="bundle-bottom">
+          <div class="bundle-price">
+            <div class="from" style="color: var(--gold);">يبدأ من</div>
+            <div class="num">١٩٩ ر.س</div>
+          </div>
+          <button style="background: var(--cream); color: var(--ink); border: none; padding: 10px 20px; border-radius: 99px; font-family: Tajawal; font-weight: 700; font-size: 13px;">اطلب ←</button>
+        </div>
+      </div>
+
+      <div class="bundle" style="background: var(--gold);">
+        <div>
+          <span class="bundle-tag">★ GULF PACK</span>
+          <h3>الخليج + الشرق</h3>
+          <div class="countries">٧ دول · الإمارات، البحرين، قطر، الكويت، عُمان، الأردن، مصر</div>
+        </div>
+        <div class="bundle-bottom">
+          <div class="bundle-price">
+            <div class="from">يبدأ من</div>
+            <div class="num">٦٩ ر.س</div>
+          </div>
+          <button class="btn-primary" style="padding: 10px 20px; font-size: 13px;">اطلب ←</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section testi" data-screen-label="09 Testimonials">
+  <span class="twig-tag">{% component "testimonials" %}</span>
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sub">★ ١٢ ألف رحلة</div>
+        <h2>قالوا عنا</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <div class="text">"نزلت من الطيارة في طوكيو، مسحت QR، صارت عندي إنترنت قبل ما أوصل البوابة. حرفياً سحر."</div>
+        <div class="quote-by">
+          <div class="avatar">س</div>
+          <div>
+            <div class="name">سارة المطيري</div>
+            <div class="where">TOKYO · 3 DAYS</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <div class="text">"كنت أدفع ٢٠٠ ريال تجوال يومياً. تجول وفّر علي ٩٠٪ في رحلتي لأوروبا. محد يقدر يقنعني أرجع لشركة الاتصالات."</div>
+        <div class="quote-by">
+          <div class="avatar" style="background: var(--coral); color: var(--cream);">م</div>
+          <div>
+            <div class="name">محمد الدوسري</div>
+            <div class="where">EURO PACK · 14 DAYS</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <div class="text">"الدعم رد علي بالعربي خلال دقيقتين الساعة ٢ فجراً وأنا في تايلاند. نادر تلقى هالخدمة."</div>
+        <div class="quote-by">
+          <div class="avatar" style="background: var(--jade); color: var(--cream);">ل</div>
+          <div>
+            <div class="name">لينا الحربي</div>
+            <div class="where">BANGKOK · 7 DAYS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<section class="section brands" data-screen-label="10 Brands">
+  <span class="twig-tag">{% component "brands" %}</span>
+  <div class="container">
+    <div style="text-align: center; font-family: 'Space Grotesk'; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: oklch(0.5 0.02 30); margin-bottom: 28px;">
+      مدعوم من شركاء الاتصالات حول العالم
+    </div>
+    <div class="brands-strip">
+      <div class="brand-logo">VODAFONE</div>
+      <div class="brand-logo">ORANGE</div>
+      <div class="brand-logo">DOCOMO</div>
+      <div class="brand-logo">AIS</div>
+      <div class="brand-logo">DU</div>
+      <div class="brand-logo">+ ١٢٠</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="section footer" data-screen-label="11 Footer">
+  <span class="twig-tag" style="background: var(--gold); color: var(--ink);">{% include 'components/footer' %}</span>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-block" style="margin-bottom: 16px;">
+          <svg class="logo-mark" viewBox="0 0 100 110">
+            <path d="M 50 6 C 75 6 90 22 90 42 C 90 62 75 76 55 76 L 52 76 L 38 96 L 36 76 C 22 72 10 60 10 42 C 10 22 25 6 50 6 Z"
+                  fill="var(--coral)" stroke="var(--gold)" stroke-width="3.5" stroke-linejoin="round" />
+            <ellipse cx="34" cy="22" rx="14" ry="6" fill="var(--cream)" opacity="0.4" />
+            <circle cx="50" cy="38" r="14" fill="var(--cream)" stroke="var(--gold)" stroke-width="3" />
+            <circle cx="50" cy="38" r="5" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M 76 18 L 78 24 L 84 26 L 78 28 L 76 34 L 74 28 L 68 26 L 74 24 Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+          <div class="logo-text" style="color: var(--cream);">تجول<small style="color: var(--gold);">TAJAWWAL · ESIM</small></div>
+        </div>
+        <p style="font-family: Tajawal; font-size: 14px; line-height: 1.6; opacity: 0.8; max-width: 280px; margin: 0 0 16px;">
+          البيانات اللي تسبقك في السفر. شريحة eSIM رقمية لأكثر من ٢٠٠ دولة.
+        </p>
+        <div style="display: flex; gap: 8px;">
+          <div class="h-icon" style="background: oklch(0.25 0.04 30); border-color: oklch(0.4 0.04 30); color: var(--cream);">𝕏</div>
+          <div class="h-icon" style="background: oklch(0.25 0.04 30); border-color: oklch(0.4 0.04 30); color: var(--cream);">◉</div>
+          <div class="h-icon" style="background: oklch(0.25 0.04 30); border-color: oklch(0.4 0.04 30); color: var(--cream);">▶</div>
+          <div class="h-icon" style="background: oklch(0.25 0.04 30); border-color: oklch(0.4 0.04 30); color: var(--cream);">f</div>
+        </div>
+      </div>
+      <div>
+        <h4>الوجهات</h4>
+        <ul>
+          <li>آسيا</li>
+          <li>أوروبا</li>
+          <li>الشرق الأوسط</li>
+          <li>الأمريكتان</li>
+          <li>إفريقيا</li>
+        </ul>
+      </div>
+      <div>
+        <h4>تجول</h4>
+        <ul>
+          <li>كيف تعمل eSIM</li>
+          <li>الأجهزة المدعومة</li>
+          <li>المدونة</li>
+          <li>الشركاء</li>
+          <li>وظائف</li>
+        </ul>
+      </div>
+      <div>
+        <h4>الدعم</h4>
+        <ul>
+          <li>الأسئلة الشائعة</li>
+          <li>تواصل معنا</li>
+          <li>سياسة الإرجاع</li>
+          <li>الشروط</li>
+          <li>الخصوصية</li>
+        </ul>
+      </div>
+      <div>
+        <h4>اشترك في النشرة</h4>
+        <p style="font-family: Tajawal; font-size: 13px; opacity: 0.8; margin: 0 0 12px;">عروض حصرية ووجهات جديدة، مرة بالشهر.</p>
+        <div style="display: flex; gap: 0; border-radius: 99px; overflow: hidden; border: 1.5px solid oklch(0.4 0.04 30);">
+          <input placeholder="بريدك الإلكتروني" style="flex: 1; background: oklch(0.25 0.04 30); border: none; padding: 12px 16px; color: var(--cream); font-family: Tajawal; font-size: 13px; outline: none;" />
+          <button style="background: var(--gold); color: var(--ink); border: none; padding: 0 18px; font-family: Tajawal; font-weight: 700; font-size: 13px;">←</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© ٢٠٢٥ تجول · TAJAWWAL · MADE IN RIYADH</div>
+      <div>POWERED BY SALLA TWILIGHT</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

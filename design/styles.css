@@ -1,0 +1,144 @@
+/* تجول — Tajawwal brand tokens */
+:root {
+  /* Sunset warm palette */
+  --peach: oklch(0.88 0.09 60);
+  --peach-soft: oklch(0.94 0.05 60);
+  --coral: oklch(0.72 0.18 35);
+  --coral-deep: oklch(0.62 0.21 28);
+  --gold: oklch(0.83 0.15 85);
+  --gold-deep: oklch(0.72 0.16 75);
+  --magenta: oklch(0.55 0.24 350);
+  --magenta-deep: oklch(0.42 0.22 350);
+  --thai-jade: oklch(0.72 0.13 165);
+  --cream: oklch(0.97 0.02 80);
+  --ink: oklch(0.18 0.04 30);
+  --ink-soft: oklch(0.32 0.04 30);
+
+  /* Y2K chrome */
+  --chrome: linear-gradient(180deg,
+    oklch(0.96 0.02 80) 0%,
+    oklch(0.85 0.05 60) 22%,
+    oklch(0.72 0.16 35) 48%,
+    oklch(0.55 0.22 18) 62%,
+    oklch(0.78 0.12 70) 82%,
+    oklch(0.95 0.03 80) 100%);
+
+  --sunset: linear-gradient(135deg,
+    oklch(0.92 0.07 80) 0%,
+    oklch(0.82 0.14 60) 30%,
+    oklch(0.68 0.20 30) 65%,
+    oklch(0.48 0.22 350) 100%);
+
+  --bubble: radial-gradient(circle at 30% 25%,
+    oklch(1 0 0 / 0.85) 0%,
+    oklch(1 0 0 / 0.0) 35%),
+    linear-gradient(160deg,
+      oklch(0.86 0.13 55) 0%,
+      oklch(0.65 0.21 28) 60%,
+      oklch(0.42 0.22 350) 100%);
+
+  --glow-coral: 0 12px 40px -8px oklch(0.62 0.21 28 / 0.45);
+  --glow-magenta: 0 12px 40px -8px oklch(0.55 0.24 350 / 0.45);
+}
+
+body {
+  font-family: 'Tajawal', 'Space Grotesk', sans-serif;
+  background: oklch(0.96 0.02 80);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+/* Typography */
+.font-display-ar { font-family: 'Reem Kufi Fun', 'Tajawal', sans-serif; font-weight: 700; }
+.font-display-en { font-family: 'Cherry Bomb One', 'Space Grotesk', sans-serif; font-weight: 400; }
+.font-ui-ar { font-family: 'Tajawal', sans-serif; }
+.font-ui-en { font-family: 'Space Grotesk', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Y2K chrome text */
+.chrome-text {
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px oklch(0.18 0.04 30);
+  filter: drop-shadow(0 2px 0 oklch(0.42 0.22 350 / 0.4));
+}
+
+.bubble-surface {
+  background: var(--bubble);
+  position: relative;
+  overflow: hidden;
+}
+.bubble-surface::before {
+  content: '';
+  position: absolute;
+  inset: 8% 12% 50% 12%;
+  background: radial-gradient(ellipse at 50% 0%,
+    oklch(1 0 0 / 0.55) 0%,
+    oklch(1 0 0 / 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Star shape utility */
+.star {
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%,
+    79% 91%, 50% 70%, 21% 91%, 32% 57%,
+    2% 35%, 39% 35%
+  );
+}
+
+/* Sparkle 4-point */
+.sparkle-4 {
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  clip-path: polygon(
+    50% 0%, 58% 42%, 100% 50%, 58% 58%,
+    50% 100%, 42% 58%, 0% 50%, 42% 42%
+  );
+}
+
+/* Blob shapes */
+.blob-1 {
+  border-radius: 62% 38% 55% 45% / 48% 60% 40% 52%;
+}
+.blob-2 {
+  border-radius: 45% 55% 38% 62% / 60% 42% 58% 40%;
+}
+.blob-3 {
+  border-radius: 70% 30% 50% 50% / 40% 60% 40% 60%;
+}
+
+.dot-grid {
+  background-image: radial-gradient(oklch(0.18 0.04 30 / 0.18) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.checker {
+  background-image:
+    linear-gradient(45deg, oklch(0.18 0.04 30 / 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, oklch(0.18 0.04 30 / 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, oklch(0.18 0.04 30 / 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, oklch(0.18 0.04 30 / 0.08) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Scrollbar hide for app screens */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* RTL helpers */
+[dir="rtl"] { text-align: right; }

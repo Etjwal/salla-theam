@@ -1,0 +1,23 @@
+{# 06 · Square Photos — magazine-style inspiration grid. #}
+<section class="section section-inspiration" data-section="square-photos">
+    <div class="container">
+        <header class="section-head">
+            <span class="eyebrow">INSPIRATION · إلهام</span>
+            <h2 class="display-lg">{{ trans('home.inspiration.title', 'سفر بنكهة محلية') }}</h2>
+        </header>
+
+        <div class="inspiration-grid">
+            {% for photo in square_photos|default([]) %}
+                <a class="inspiration-tile" href="{{ photo.url }}">
+                    <img src="{{ photo.image }}" alt="{{ photo.alt }}">
+                    <span class="inspiration-caption">{{ photo.caption }}</span>
+                </a>
+            {% else %}
+                {# TODO: connect to square_photos component data. #}
+                {% for i in 1..6 %}
+                    <div class="inspiration-tile inspiration-tile--placeholder"></div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</section>

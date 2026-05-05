@@ -1,0 +1,24 @@
+{# Coverage panel — cities and carriers. Custom fields drive content. #}
+<section class="coverage-panel">
+    <div class="container">
+        <header class="section-head">
+            <span class="eyebrow">COVERAGE · التغطية</span>
+            <h2 class="display-lg">{{ trans('product.coverage.title', 'وين تشتغل؟') }}</h2>
+        </header>
+
+        {% if product.custom_fields.cities %}
+            <ul class="city-chips">
+                {% for city in product.custom_fields.cities %}
+                    <li class="chip">{{ city }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if product.custom_fields.carriers %}
+            <p class="carriers">
+                <strong>{{ trans('product.coverage.carriers', 'مزوّدو الخدمة') }}:</strong>
+                {{ product.custom_fields.carriers | join(' · ') }}
+            </p>
+        {% endif %}
+    </div>
+</section>

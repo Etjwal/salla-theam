@@ -1,0 +1,38 @@
+{# Reusable product card. Used in featured rows + related row.
+   Required: product. Optional: variant ('destination' | 'bundle'). #}
+<article class="product-card product-card--{{ variant | default('default') }}">
+    <a href="{{ product.url }}" class="product-card__link">
+        {% set scene = product.custom_fields.scene | default('default') %}
+        <div class="product-card__scene scene--{{ scene }}">
+            {% include 'components/product/scenes/' ~ scene ~ '.twig' ignore missing %}
+        </div>
+
+        <div class="product-card__body">
+            {% if product.custom_fields.country_code %}
+                <span class="eyebrow">{{ product.custom_fields.country_code }}</span>
+            {% endif %}
+            <h3 class="product-card__title">{{ product.name }}</h3>
+
+            {% if product.custom_fields.allowance %}
+                <p class="product-card__meta">
+                    {{ product.custom_fields.allowance }} ·
+                    {{ product.custom_fields.days }} {{ trans('product.days', 'أيام') }}
+                    {% if product.custom_fields.is_5g %}· 5G{% endif %}
+                </p>
+            {% endif %}
+
+            <div class="product-card__price">
+                <span>{{ product.price | money }}</span>
+                {% if product.regular_price and product.regular_price > product.price %}
+                    <s>{{ product.regular_price | money }}</s>
+                {% endif %}
+            </div>
+        </div>
+    </a>
+
+    <salla-add-product-button
+        product-id="{{ product.id }}"
+        class="product-card__cta">
+        {{ trans('product.add_to_cart', 'أضف للسلة') }}
+    </salla-add-product-button>
+</article>

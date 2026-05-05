@@ -1,0 +1,20 @@
+{# 05 · Store Features — 4 trust pillars on dark background. #}
+<section class="section section-features" data-section="store-features">
+    <div class="container">
+        <ul class="features-grid">
+            {% set defaults = [
+                { icon: 'bolt',   title: 'تفعيل فوري',     desc: 'QR وتشتغل بثوانٍ' },
+                { icon: 'globe',  title: '+200 دولة',       desc: 'تغطية واسعة' },
+                { icon: 'shield', title: 'بدون عقود',       desc: 'ادفع مرة وخلاص' },
+                { icon: 'chat',   title: 'دعم 24/7',        desc: 'فريقنا معك دائمًا' }
+            ] %}
+            {% for f in store_features | default(defaults) %}
+                <li class="feature-pillar">
+                    <span class="feature-icon" data-icon="{{ f.icon }}"></span>
+                    <h3>{{ f.title }}</h3>
+                    <p>{{ f.desc }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

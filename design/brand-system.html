@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>تجول · Brand Identity — Logo + Typography</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Tajawal:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Cairo:wght@400;700;900&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; background: oklch(0.94 0.02 80); font-family: 'Tajawal', sans-serif; color: oklch(0.18 0.04 30); }
+  * { box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="brand-logo.jsx"></script>
+<script type="text/babel" src="brand-type.jsx"></script>
+
+<script type="text/babel">
+function App() {
+  return (
+    <div style={{ minHeight: '100vh', padding: '40px clamp(20px, 4vw, 60px) 80px', maxWidth: 1320, margin: '0 auto' }}>
+      {/* Header */}
+      <header style={{ borderBottom: '2px solid oklch(0.18 0.04 30)', paddingBottom: 16, marginBottom: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <div>
+          <div style={{ fontFamily: '"Rubik", sans-serif', fontWeight: 900, fontSize: 32, lineHeight: 1 }}>
+            تجول · Brand Identity
+          </div>
+          <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 12, letterSpacing: '0.3em', fontWeight: 600, color: 'oklch(0.62 0.21 28)', marginTop: 6 }}>
+            LOGO · TYPOGRAPHY · APPLICATIONS
+          </div>
+        </div>
+        <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: '0.2em', color: 'oklch(0.32 0.04 30)' }}>
+          // ESIM · KSA · 18-30
+        </div>
+      </header>
+
+      {/* SECTION 1 — LOGO */}
+      <section style={{ marginBottom: 56 }}>
+        <SectionHeader num="01" ar="الشعار الأساسي" en="PRIMARY LOGO" />
+        <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 16 }}>
+          <div style={{ background: 'oklch(0.97 0.02 80)', border: '1.5px solid oklch(0.85 0.02 30)', borderRadius: 14, padding: '64px 40px', display: 'grid', placeItems: 'center', boxShadow: '4px 4px 0 oklch(0.85 0.02 30)' }}>
+            <PrimaryLogo size={520} />
+          </div>
+          <div style={{ background: 'oklch(0.18 0.04 30)', borderRadius: 14, padding: '64px 40px', display: 'grid', placeItems: 'center', boxShadow: '4px 4px 0 oklch(0.62 0.21 28)' }}>
+            <PrimaryLogo size={520} dark />
+          </div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 16, marginTop: 16 }}>
+          <div style={{ background: 'oklch(0.97 0.02 80)', border: '1.5px solid oklch(0.85 0.02 30)', borderRadius: 14, padding: '40px', display: 'grid', placeItems: 'center' }}>
+            <HLockup size={520} />
+            <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 11, letterSpacing: '0.22em', fontWeight: 700, color: 'oklch(0.62 0.21 28)', marginTop: 24, textAlign: 'center' }}>
+              HORIZONTAL LOCKUP
+            </div>
+          </div>
+          <div style={{ background: 'oklch(0.97 0.02 80)', border: '1.5px solid oklch(0.85 0.02 30)', borderRadius: 14, padding: 30, display: 'grid', placeItems: 'center', gap: 14 }}>
+            <BubbleMark size={120} />
+            <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 11, letterSpacing: '0.22em', fontWeight: 700, color: 'oklch(0.62 0.21 28)' }}>
+              APP ICON · MARK
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2 — TYPOGRAPHY */}
+      <section style={{ marginBottom: 56 }}>
+        <SectionHeader num="02" ar="نظام الخطوط" en="TYPOGRAPHY SYSTEM" />
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, marginBottom: 24 }}>
+          <div style={{ background: 'oklch(0.97 0.02 80)', border: '1.5px solid oklch(0.85 0.02 30)', borderRadius: 14, padding: 28 }}>
+            <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 11, letterSpacing: '0.25em', fontWeight: 700, color: 'oklch(0.62 0.21 28)' }}>
+              PRIMARY · رئيسي
+            </div>
+            <div style={{ fontFamily: '"Rubik", sans-serif', fontWeight: 900, fontSize: 88, lineHeight: 0.95, marginTop: 14, letterSpacing: '-0.04em', direction: 'rtl' }}>
+              تجول
+            </div>
+            <div style={{ fontFamily: 'Tajawal, sans-serif', fontSize: 13, color: 'oklch(0.32 0.04 30)', marginTop: 14, lineHeight: 1.6 }}>
+              <b>Rubik 900</b> — مدوّر، هندسي، ودود. دوائر وأقواس واضحة تعطي إحساس "فقاعي" دون أن تفقد جدّيتها. مثالي للشعار، العناوين الرئيسية، والأرقام الكبيرة.
+            </div>
+          </div>
+          <div style={{ background: 'oklch(0.97 0.02 80)', border: '1.5px solid oklch(0.85 0.02 30)', borderRadius: 14, padding: 28 }}>
+            <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 11, letterSpacing: '0.25em', fontWeight: 700, color: 'oklch(0.62 0.21 28)' }}>
+              SECONDARY · ثانوي
+            </div>
+            <div style={{ fontFamily: 'Tajawal, sans-serif', fontWeight: 500, fontSize: 56, lineHeight: 1.1, marginTop: 14, direction: 'rtl' }}>
+              رحلتك تبدأ بفقاعة
+            </div>
+            <div style={{ fontFamily: 'Tajawal, sans-serif', fontSize: 13, color: 'oklch(0.32 0.04 30)', marginTop: 14, lineHeight: 1.6 }}>
+              <b>Tajawal</b> — حيادي، فائق القراءة، يدعم ٥ أوزان. للنصوص الطويلة، الواجهات، والمحتوى التعليمي. يُكمّل Rubik دون أن ينافسه.
+            </div>
+          </div>
+        </div>
+
+        {/* Type scale */}
+        <ScaleBlock label="TYPE SCALE · سلّم الأحجام">
+          <TypeRow label="DISPLAY" en="Hero / Logo" family='"Rubik", sans-serif' weight={900} size={72} sample="تجول معنا!" rtl letter="-0.04em" />
+          <TypeRow label="H1" en="Headline" family='"Rubik", sans-serif' weight={800} size={48} sample="رحلتك تبدأ هنا" rtl letter="-0.03em" />
+          <TypeRow label="H2" en="Subhead" family='"Rubik", sans-serif' weight={700} size={32} sample="بدون شريحة، بدون متاعب" rtl />
+          <TypeRow label="BODY-L" en="Lead" family='Tajawal, sans-serif' weight={500} size={20} sample="eSIM يشتغل في أكثر من ٢٠٠ دولة حول العالم." rtl />
+          <TypeRow label="BODY" en="Paragraph" family='Tajawal, sans-serif' weight={400} size={16} sample="فعّل الباقة بمسح QR code من تطبيق تجول، وستنطلق البيانات تلقائياً عند الهبوط في الدولة المختارة." rtl />
+          <TypeRow label="LABEL" en="Tag / Caption" family='"Space Grotesk", sans-serif' weight={700} size={14} sample="ROAM ANYWHERE · 5G READY" letter="0.22em" accent />
+          <TypeRow label="MONO" en="Codes / IDs" family='"JetBrains Mono", monospace' weight={600} size={14} sample="ICCID 89·SA·TJW·0001" letter="0.18em" />
+        </ScaleBlock>
+
+        {/* Personality moves */}
+        <div style={{ marginTop: 24 }}>
+          <ScaleBlock label="PERSONALITY MOVES · لمسات الشخصية">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, paddingTop: 8 }}>
+              <PersonalityTile
+                title="Bouncy kerning"
+                ar="حركة الحروف"
+                sample="تجوّل!"
+                family='"Rubik", sans-serif'
+                weight={900}
+                style={{ letterSpacing: '0.03em', fontStyle: 'italic' }}
+                note="ميل خفيف + توسعة المسافات → إحساس الحركة والسفر."
+              />
+              <PersonalityTile
+                title="Coral underline"
+                ar="خط مرجاني"
+                sample="هلا!"
+                family='"Rubik", sans-serif'
+                weight={900}
+                underline
+                note="خط مرجاني متموج تحت الكلمات الأساسية = توقيع البراند."
+              />
+              <PersonalityTile
+                title="Mixed-script"
+                ar="عربي + لاتيني"
+                sample={<>تجول <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 36, letterSpacing: '0.1em' }}>· eSIM</span></>}
+                family='"Rubik", sans-serif'
+                weight={900}
+                note="الجمع بين عربي صلب ولاتيني widely-spaced يخلق إيقاع شاب."
+              />
+            </div>
+          </ScaleBlock>
+        </div>
+      </section>
+
+      {/* SECTION 3 — APPLICATIONS */}
+      <section style={{ marginBottom: 56 }}>
+        <SectionHeader num="03" ar="تطبيقات النظام" en="APPLICATIONS" />
+        <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 18 }}>
+          <div style={{ background: 'oklch(0.97 0.02 80)', border: '1.5px solid oklch(0.85 0.02 30)', borderRadius: 14, padding: 36, display: 'grid', placeItems: 'center' }}>
+            <StickerApp />
+            <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 11, letterSpacing: '0.22em', fontWeight: 700, color: 'oklch(0.62 0.21 28)', marginTop: 18 }}>
+              STICKER · ملصق
+            </div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <HeadlineApp />
+            <div style={{ background: 'oklch(0.97 0.02 80)', border: '1.5px solid oklch(0.85 0.02 30)', borderRadius: 14, padding: 24, display: 'grid', placeItems: 'center' }}>
+              <SocialCard />
+              <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 11, letterSpacing: '0.22em', fontWeight: 700, color: 'oklch(0.62 0.21 28)', marginTop: 14 }}>
+                SOCIAL CARD · بطاقة سوشيال
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4 — RATIONALE */}
+      <section>
+        <SectionHeader num="04" ar="منطق التصميم" en="DESIGN RATIONALE" />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }}>
+          <Rationale
+            ar="فقاعة الكلام = البيانات"
+            en="BUBBLE = DATA"
+            body="الرمز هو فقاعة محادثة فيها دبوس سفر. تقرأ كـ «اتصل من أي مكان» + «سافر» في آن واحد — مرئية تشبه الـ chat bubbles التي يعرفها جيل Z يومياً."
+          />
+          <Rationale
+            ar="Rubik 900 — جدّي وودود معاً"
+            en="RUBIK · BOLD + ROUNDED"
+            body="حروف هندسية مدوّرة الحواف. سميكة بما يكفي لتبدو واثقة، ومدوّرة بما يكفي لتبدو ودودة. تشتغل ممتاز بالعربي والإنجليزي بنفس الوزن البصري."
+          />
+          <Rationale
+            ar="Tajawal — لقراءة طويلة"
+            en="TAJAWAL · UTILITY"
+            body="خط حيادي عالي القراءة لكل النصوص. يحرر Rubik للعب التعبيري، ويحمل المحتوى التعليمي (شروحات، تنبيهات، شروط) بهدوء."
+          />
+          <Rationale
+            ar="Space Grotesk + Mono = إيقاع"
+            en="LATIN VOICES"
+            body="Space Grotesk للـ taglines والملصقات بمسافات واسعة، JetBrains Mono للأرقام التقنية والـ ICCID. يضيفان نبرة شاب-تقني دون التضحية بالعربية كصوت أول."
+          />
+        </div>
+        <div style={{
+          marginTop: 18, padding: 20, borderRadius: 14,
+          background: 'linear-gradient(135deg, oklch(0.92 0.07 65), oklch(0.72 0.18 35) 60%, oklch(0.55 0.24 350))',
+          color: 'oklch(0.97 0.02 80)', boxShadow: '4px 4px 0 oklch(0.18 0.04 30)',
+          border: '2px solid oklch(0.18 0.04 30)'
+        }}>
+          <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 11, letterSpacing: '0.3em', fontWeight: 700 }}>
+            HOW IT SCALES · كيف يتسع النظام
+          </div>
+          <div style={{ fontFamily: '"Rubik", sans-serif', fontWeight: 900, fontSize: 28, lineHeight: 1.2, marginTop: 10, direction: 'rtl', textShadow: '2px 2px 0 oklch(0.18 0.04 30)' }}>
+            شعار ثابت + خطّان رئيسيان + لمسات شخصية (تموجة مرجانية، فقاعات، ميل خفيف) = هوية تتمدد لكل دولة، باقة، حملة، بدون أن تفقد روحها.
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+const SectionHeader = ({ num, ar, en }) => (
+  <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', borderBottom: '2px solid oklch(0.18 0.04 30)', paddingBottom: 12, marginBottom: 20 }}>
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, direction: 'rtl' }}>
+      <span style={{ fontFamily: '"Rubik", sans-serif', fontWeight: 900, fontSize: 38, color: 'oklch(0.62 0.21 28)', lineHeight: 1 }}>/{num}</span>
+      <span style={{ fontFamily: '"Rubik", sans-serif', fontWeight: 900, fontSize: 26, lineHeight: 1 }}>{ar}</span>
+    </div>
+    <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 11, letterSpacing: '0.3em', fontWeight: 700, color: 'oklch(0.32 0.04 30)' }}>{en}</span>
+  </div>
+);
+
+const PersonalityTile = ({ title, ar, sample, family, weight, underline, note, style }) => (
+  <div style={{ borderRadius: 12, border: '1.5px solid oklch(0.85 0.02 30)', padding: '20px 18px' }}>
+    <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 10, letterSpacing: '0.22em', fontWeight: 700, color: 'oklch(0.62 0.21 28)' }}>
+      {title.toUpperCase()}
+    </div>
+    <div style={{ fontFamily: 'Tajawal, sans-serif', fontSize: 12, fontWeight: 700, marginTop: 2 }}>{ar}</div>
+    <div style={{ position: 'relative', marginTop: 18, marginBottom: 18, display: 'inline-block' }}>
+      <div style={{ fontFamily: family, fontWeight: weight, fontSize: 56, lineHeight: 1, direction: 'rtl', letterSpacing: '-0.03em', ...style }}>
+        {sample}
+      </div>
+      {underline && (
+        <svg viewBox="0 0 200 14" width="100%" style={{ position: 'absolute', left: 0, right: 0, bottom: -8, display: 'block' }}>
+          <path d="M 4 8 Q 60 0 110 6 T 196 8" fill="none" stroke="oklch(0.62 0.21 28)" strokeWidth="6" strokeLinecap="round" />
+        </svg>
+      )}
+    </div>
+    <div style={{ fontFamily: 'Tajawal, sans-serif', fontSize: 12, color: 'oklch(0.32 0.04 30)', direction: 'rtl', lineHeight: 1.5, marginTop: 14 }}>
+      {note}
+    </div>
+  </div>
+);
+
+const Rationale = ({ ar, en, body }) => (
+  <div style={{ background: 'oklch(0.97 0.02 80)', border: '1.5px solid oklch(0.85 0.02 30)', borderRadius: 14, padding: 22, direction: 'rtl' }}>
+    <div style={{ fontFamily: '"Rubik", sans-serif', fontWeight: 900, fontSize: 22, lineHeight: 1.2 }}>{ar}</div>
+    <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 10, letterSpacing: '0.22em', fontWeight: 700, color: 'oklch(0.62 0.21 28)', marginTop: 4 }}>{en}</div>
+    <div style={{ fontFamily: 'Tajawal, sans-serif', fontSize: 13, color: 'oklch(0.32 0.04 30)', marginTop: 10, lineHeight: 1.6 }}>{body}</div>
+  </div>
+);
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

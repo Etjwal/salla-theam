@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>تجول · Tajawwal — Brand Identity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@400..700&family=Tajawal:wght@400;500;700;900&family=Cherry+Bomb+One&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="primitives.jsx"></script>
+<script type="text/babel" src="logo.jsx"></script>
+<script type="text/babel" src="product-card.jsx"></script>
+<script type="text/babel" src="app-screens.jsx"></script>
+<script type="text/babel" src="boards.jsx"></script>
+
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="تجول · Tajawwal"
+      subtitle="Brand identity system · Phase 1 — Thailand 🇹🇭"
+    >
+      <DCSection id="logo" title="01 · Logo System">
+        <DCArtboard id="logo-primary" label="Primary lockup" width={620} height={520}>
+          <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', background: 'oklch(0.97 0.02 80)' }}>
+            <LogoPrimary size={420} />
+          </div>
+        </DCArtboard>
+        <DCArtboard id="logo-reverse" label="Reverse on sunset" width={420} height={520}>
+          <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', background: 'oklch(0.94 0.05 60)', padding: 28 }}>
+            <LogoReverse size={340} />
+          </div>
+        </DCArtboard>
+        <DCArtboard id="logo-system" label="Lockups & marks" width={920} height={560}>
+          <LogoBoard w={920} h={560} />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="system" title="02 · Visual System">
+        <DCArtboard id="color" label="Color palette" width={920} height={560}>
+          <ColorBoard w={920} h={560} />
+        </DCArtboard>
+        <DCArtboard id="type" label="Typography" width={920} height={560}>
+          <TypeBoard w={920} h={560} />
+        </DCArtboard>
+        <DCArtboard id="stickers" label="Sticker system" width={920} height={480}>
+          <StickerBoard w={920} h={480} />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="thailand" title="03 · Thailand Product 🇹🇭">
+        <DCArtboard id="card-front" label="Product card · front" width={420} height={620}>
+          <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', background: 'oklch(0.94 0.05 60)' }}>
+            <ThailandCard w={380} h={560} />
+          </div>
+        </DCArtboard>
+        <DCArtboard id="card-back" label="Product card · back" width={420} height={620}>
+          <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', background: 'oklch(0.94 0.05 60)' }}>
+            <ThailandCardBack w={380} h={560} />
+          </div>
+        </DCArtboard>
+        <DCArtboard id="app-home" label="App · home" width={380} height={720}>
+          <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', background: 'oklch(0.94 0.05 60)' }}>
+            <AppHome />
+          </div>
+        </DCArtboard>
+        <DCArtboard id="app-checkout" label="App · checkout (interactive)" width={380} height={720}>
+          <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', background: 'oklch(0.94 0.05 60)' }}>
+            <AppCheckout />
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="scale" title="04 · How it Scales">
+        <DCArtboard id="scaling" label="Same system, new countries" width={920} height={560}>
+          <ScaleBoard w={920} h={560} />
+        </DCArtboard>
+        <DCArtboard id="rationale" label="Design rationale" width={920} height={560}>
+          <RationaleBoard w={920} h={560} />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

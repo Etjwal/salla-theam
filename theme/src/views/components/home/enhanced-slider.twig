@@ -1,0 +1,43 @@
+{# 02 · Enhanced Slider — full-bleed hero with stacked country cards.
+   Data source: Salla home slider (component data passed via `slider`).
+   See /design/home-page.html for the canonical look. #}
+<section class="section section-hero" data-section="enhanced-slider">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow">TAJAWWAL · ESIM</span>
+                <h1 class="display-xl">
+                    {{ trans('home.hero.title', 'بياناتك جاهزة قبل الإقلاع') }}
+                </h1>
+                <p class="lead">
+                    {{ trans('home.hero.lead', 'فعّل شريحة eSIM لأكثر من 200 وجهة بثوانٍ. بدون تجوال، بدون مفاجآت.') }}
+                </p>
+                <div class="cta-row">
+                    <a class="btn btn-primary" href="{{ url.products }}">
+                        {{ trans('home.hero.cta_primary', 'تصفح الوجهات') }}
+                    </a>
+                    <a class="btn btn-ghost" href="{{ url.page('how-it-works') }}">
+                        {{ trans('home.hero.cta_secondary', 'كيف تشتغل؟') }}
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-stack" aria-hidden="true">
+                {# Country cards stack — 3 visible cards.
+                   Replace with Salla slider items when you wire actual content via the slider component. #}
+                {% for slide in slider.items|default([]) %}
+                    <article class="country-card country-card--{{ loop.index }}">
+                        {% if slide.image %}<img src="{{ slide.image }}" alt="{{ slide.title }}">{% endif %}
+                        <h3>{{ slide.title }}</h3>
+                        <span class="price">{{ slide.price | money }}</span>
+                    </article>
+                {% else %}
+                    {# TODO: remove placeholder once slider data is connected. #}
+                    <article class="country-card country-card--placeholder">
+                        {{ trans('home.hero.placeholder', 'أضف شرائح من لوحة التحكم') }}
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>

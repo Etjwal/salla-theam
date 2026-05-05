@@ -1,0 +1,63 @@
+{
+    "tajawwal": {
+        "promo_bar": "Instant data for 200+ destinations — activate before you fly"
+    },
+    "common": {
+        "view_all": "View all",
+        "copy": "Copy",
+        "primary_nav": "Primary navigation"
+    },
+    "nav": {
+        "home": "Home",
+        "destinations": "Destinations",
+        "bundles": "Bundles",
+        "guides": "Travel guides"
+    },
+    "home": {
+        "hero": {
+            "title": "Your data, ready before takeoff",
+            "lead": "Activate an eSIM for 200+ destinations in seconds. No roaming, no surprises.",
+            "cta_primary": "Browse destinations",
+            "cta_secondary": "How it works",
+            "placeholder": "Add slides from the dashboard"
+        },
+        "regions": { "title": "Pick your region" },
+        "featured1": { "title": "Destinations worth it" },
+        "featured2": { "title": "Regional bundles" },
+        "inspiration": { "title": "Local-flavor travel" },
+        "coupon": {
+            "eyebrow": "Limited-time offer",
+            "title": "25% off your first order",
+            "desc": "Use the code at checkout — valid on all bundles."
+        },
+        "testimonials": { "title": "Travelers who tried us" }
+    },
+    "product": {
+        "add_to_cart": "Add to cart",
+        "buy_now": "Buy now",
+        "days": "days",
+        "related": "Similar destinations",
+        "trust": {
+            "activation": "Instant activation",
+            "coverage": "200+ countries",
+            "support": "24/7 support"
+        },
+        "tabs": {
+            "description": "Description",
+            "specs": "Specs",
+            "activation": "Activation",
+            "faq": "FAQ"
+        },
+        "activation": { "default": "Scan the QR from device settings." },
+        "coverage": {
+            "title": "Where it works",
+            "carriers": "Carriers"
+        }
+    },
+    "footer": {
+        "brand_blurb": "Tajawwal travels with you — instant eSIM for 200+ destinations.",
+        "shop": "Shop",
+        "help": "Help",
+        "connect": "Connect"
+    }
+}
